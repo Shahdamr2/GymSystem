@@ -2,7 +2,7 @@
 
 namespace GymSystem.Models
 {
-    public class GymUser
+    public class GymUser : BaseEntity
     {
         public string Name { get; set; }
         public string Email { get; set; } = default!;
@@ -10,6 +10,7 @@ namespace GymSystem.Models
         public DateOnly DateOfBirth { get; set; }
         public Address Address { get; set; }
         public Gender Gender { get; set; }
+
         
 
 

@@ -1,5 +1,8 @@
-﻿namespace GymSystem.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace GymSystem.Models
 {
+    [NotMapped]
     public class Address
     {
         public int BuildingNumber { get; set; }

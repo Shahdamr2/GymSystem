@@ -2,6 +2,8 @@
 {
     public class Member : GymUser
     {
-        public string? Pohoto { get; set; }
+        public string? Photo { get; set; }
+        public ICollection<MemberShip> MemberSubscriptions { get; set; } = new List<MemberShip>();
+
     }
 }
