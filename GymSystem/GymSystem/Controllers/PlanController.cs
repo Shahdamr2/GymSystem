@@ -1,18 +1,16 @@
-﻿using GymSystem.Models;
+﻿using GymSystem.Data;
+using GymSystem.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymSystem.Controllers
 {
     public class PlanController : Controller
     {
-        public IActionResult Index()
+        private readonly GymDbContext dbcontext = new GymDbContext();
+        public async Task<IActionResult> Index()
         {
-            List<Plan> plans = new List<Plan>
-            {
-                new Plan { Id = 10,Name = "Basic Plan" },
-                new Plan { Id = 11,Name = "Standard Plan" },
-                new Plan { Id = 12,Name = "Premium Plan" }
-            };
+            var plans = await dbcontext.Plans.ToListAsync();
             return View(plans);
         }
     }
