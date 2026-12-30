@@ -1,0 +1,9 @@
+﻿namespace GymSystem.Models
+{
+    public class Member : GymUser
+    {
+        public string? Photo { get; set; }
+        public ICollection<MemberShip> MemberSubscriptions { get; set; } = new List<MemberShip>();
+
+    }
+}

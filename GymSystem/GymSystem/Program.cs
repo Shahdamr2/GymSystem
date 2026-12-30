@@ -1,3 +1,4 @@
+using GymSystem.Data;
 namespace GymSystem
 {
     public class Program
@@ -6,8 +7,10 @@ namespace GymSystem
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<GymDbContext>();
+
+
 
             var app = builder.Build();
 
