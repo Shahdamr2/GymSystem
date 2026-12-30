@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using GymSystem.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystem.Controllers
 {
@@ -6,7 +7,13 @@ namespace GymSystem.Controllers
     {
         public IActionResult Index()
         {
-            return View();
+            List<Plan> plans = new List<Plan>
+            {
+                new Plan { Id = 10,Name = "Basic Plan" },
+                new Plan { Id = 11,Name = "Standard Plan" },
+                new Plan { Id = 12,Name = "Premium Plan" }
+            };
+            return View(plans);
         }
     }
 }

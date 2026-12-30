@@ -1,1 +1,55 @@
-﻿
+﻿@model IEnumerable<Plan>
+
+@{
+string pageTitle = "RouteAcademt";
+int pageNumber = 10;
+List<int> numbers = [1, 2, 3, 4, 5];
+int age = 30;
+}
+
+<html>
+<head>
+    <title>@pageTitle</title>
+</head>
+<body>
+    <h1>Welcome To Our Page</h1>
+
+    <p>Page : @pageNumber</p>
+
+    <p>@pageNumber + 1</p>
+
+    <p>@(pageNumber + 1)</p>
+    @if (age >= 18)
+    {
+        <p>You are an adult.</p>
+    }
+    else
+    {
+        <p>You are a minor.</p>
+    }
+
+    <ul>
+        @foreach (var plan in Model)
+        {
+            <li>@plan.Name</li>
+        }
+    </ul>
+
+    <a href="/Home/Index">Home</a>
+    <a asp-action="Index" asp-controller="Home">Home</a>
+
+    products/details/1
+    <a asp-action="Details" asp-controller="Products" asp-route-id="1">Product Details</a>
+
+    <environment include="Development">
+        <p>Development Environment</p>
+    </environment>
+
+    <environment exclude="Development">
+        <p>Production Environment</p>
+    </environment>
+
+    <!-- Razor Comments -->
+    @*Razor Comment*@
+</body>
+</html>
