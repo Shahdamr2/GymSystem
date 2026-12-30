@@ -32,7 +32,9 @@ namespace GymSystem.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
@@ -44,18 +46,21 @@ namespace GymSystem.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("Phone")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(11)
+                        .HasColumnType("varchar(11)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -78,7 +83,18 @@ namespace GymSystem.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("GymUser");
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Phone")
+                        .IsUnique();
+
+                    b.ToTable("GymUser", t =>
+                        {
+                            t.HasCheckConstraint("CheckEmail", "Email LIKE '%_@_%._%'");
+
+                            t.HasCheckConstraint("CheckPhone", "len(Phone) = 11 And Phone LIKE '010%'or Phone LIKE '011%' or Phone LIKE '012%' or Phone LIKE '015%'");
+                        });
 
                     b.HasDiscriminator().HasValue("GymUser");
 
@@ -94,7 +110,9 @@ namespace GymSystem.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
@@ -129,7 +147,9 @@ namespace GymSystem.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -153,7 +173,10 @@ namespace GymSystem.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plans");
+                    b.ToTable("Plans", t =>
+                        {
+                            t.HasCheckConstraint("PlanDurationDays", "DurationDays Between 1 and 365");
+                        });
                 });
 
             modelBuilder.Entity("GymSystem.Models.Session", b =>
@@ -190,7 +213,12 @@ namespace GymSystem.Migrations
 
                     b.HasIndex("TrainerId");
 
-                    b.ToTable("Sessions");
+                    b.ToTable("Sessions", t =>
+                        {
+                            t.HasCheckConstraint("SessionCapacity", "Capacity Between 1 and 25");
+
+                            t.HasCheckConstraint("SessionEndDate", "StartDate < EndDate");
+                        });
                 });
 
             modelBuilder.Entity("GymSystem.Models.Member", b =>
@@ -200,6 +228,13 @@ namespace GymSystem.Migrations
                     b.Property<string>("Photo")
                         .HasColumnType("nvarchar(max)");
 
+                    b.ToTable(t =>
+                        {
+                            t.HasCheckConstraint("CheckEmail", "Email LIKE '%_@_%._%'");
+
+                            t.HasCheckConstraint("CheckPhone", "len(Phone) = 11 And Phone LIKE '010%'or Phone LIKE '011%' or Phone LIKE '012%' or Phone LIKE '015%'");
+                        });
+
                     b.HasDiscriminator().HasValue("Member");
                 });
 
@@ -208,10 +243,19 @@ namespace GymSystem.Migrations
                     b.HasBaseType("GymSystem.Models.GymUser");
 
                     b.Property<DateTime>("HireDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<int>("Specialities")
                         .HasColumnType("int");
+
+                    b.ToTable(t =>
+                        {
+                            t.HasCheckConstraint("CheckEmail", "Email LIKE '%_@_%._%'");
+
+                            t.HasCheckConstraint("CheckPhone", "len(Phone) = 11 And Phone LIKE '010%'or Phone LIKE '011%' or Phone LIKE '012%' or Phone LIKE '015%'");
+                        });
 
                     b.HasDiscriminator().HasValue("Trainer");
                 });
@@ -240,7 +284,7 @@ namespace GymSystem.Migrations
                     b.HasOne("GymSystem.Models.Trainer", "Trainer")
                         .WithMany("TrainerSessions")
                         .HasForeignKey("TrainerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Trainer");

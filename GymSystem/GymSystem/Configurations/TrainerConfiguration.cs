@@ -8,11 +8,13 @@ namespace GymSystem.Configurations
     {
         public void Configure(EntityTypeBuilder<Trainer> builder)
         {
-            builder.Property(t => t.HireDate)
-                   .IsRequired();
+            builder.Property(x=>x.CreatedAt)
+                .HasDefaultValueSql("GETDATE()")
+                .IsRequired();
 
-            builder.Property(t => t.Specialities)
-                   .IsRequired();
+            builder.Property(x => x.HireDate)
+                .HasDefaultValueSql("GETDATE()");
+
         }
     }
 }
